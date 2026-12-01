@@ -83,6 +83,13 @@ export function MetaPixel() {
     if (lastTracked.current !== pathname) {
       lastTracked.current = pathname;
       window.fbq?.("track", "PageView");
+      // Louanne campaign landing pages (/louanne/podcast, /ugc, /shooting):
+      // one LandingView per page, fired right alongside PageView so it
+      // can never race the pixel finishing its own loadPixel() call above.
+      if (pathname?.startsWith("/louanne/")) {
+        const slug = pathname.slice(1).replace(/\/$/, "").replace(/\//g, "-");
+        window.fbq?.("trackCustom", "LandingView", { content_name: slug });
+      }
     }
   }, [consent, pathname]);
 

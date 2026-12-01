@@ -9,7 +9,7 @@ import { localeFromPathname } from "@/lib/content/locale-nav";
 // Dedicated ad-campaign landing pages ship their own compact header and
 // footer and skip the main site's — a single conversion path, no detour
 // via the site nav or the chat widget.
-const BARE_PREFIXES = ["/evenementiel/rdv"];
+const BARE_PREFIXES = ["/evenementiel/rdv", "/louanne"];
 
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
