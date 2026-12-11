@@ -41,7 +41,7 @@ export const offers: Offer[] = [
     price: "Gratuit",
     priceNote: "sans engagement",
     ctaLabel: "Demander mon audit",
-    ctaHref: "/conseil",
+    ctaHref: "/contact#conseil",
   },
   {
     slug: "sur-devis",
