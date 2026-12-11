@@ -17,8 +17,8 @@ import { PAGE_ACCENT_CLASSES } from "@/lib/page-accent";
 
 export const metadata: Metadata = {
   ...pageMetadata({
-    path: "/rush",
-    title: "Rush — Reportage événementiel à Strasbourg",
+    path: "/event",
+    title: "Event — Reportage événementiel à Strasbourg",
     description:
       "Un reportage photo et/ou vidéo pour votre événement à Strasbourg, en Alsace et au-delà, de 500 € HT (demi-journée) à 2 900 € HT (journée complète, photo + vidéo).",
   }),
@@ -46,7 +46,7 @@ const reportagePreviewSlugs = [
   "skillcamp",
 ];
 
-export default async function RushPage() {
+export default async function EventPage() {
   const reportagePreviews = (
     await withVimeoPosters(
       reportagePreviewSlugs

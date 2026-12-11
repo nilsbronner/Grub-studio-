@@ -37,8 +37,7 @@ export const NAV_DICT: Record<SiteLocale, NavDict> = {
   fr: {
     links: [
       { href: "/services", label: "Services" },
-      { href: "/conseil", label: "Conseil" },
-      { href: "/rush", label: "Rush" },
+      { href: "/event", label: "Event" },
       { href: "/contact", label: "Contact" },
     ],
     cowork: "Grub Cowork",
@@ -46,8 +45,8 @@ export const NAV_DICT: Record<SiteLocale, NavDict> = {
     close: "Fermer",
   },
   en: {
-    // /rush and /conseil aren't translated yet — left out of the en/de nav
-    // so it never links to an untranslated French page.
+    // /event isn't translated yet — left out of the en/de nav so it never
+    // links to an untranslated French page.
     links: [
       { href: "/services", label: "Services" },
       { href: "/contact", label: "Contact" },
