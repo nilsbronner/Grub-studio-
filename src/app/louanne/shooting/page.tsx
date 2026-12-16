@@ -158,11 +158,15 @@ export default function LouanneShootingPage() {
                 (1 h) à 490 € TTC au lieu de 540 €. Un photographe qui guide pose par pose, retouche incluse.
               </p>
               <div className="actions">
-                <a className="btn" href="https://calendly.com/grub-studio/parlons-de-votre-projet" data-cta="schedule">
-                  Réserver mon shooting
+                <a
+                  className="btn"
+                  href="mailto:hello@le-grub.com?subject=Bon%20cadeau%20No%C3%ABl%20%E2%80%94%20Pack%20r%C3%A9seaux"
+                  data-cta="gift"
+                >
+                  Offrir le pack réseaux (1 h) · 490 € TTC
                 </a>
-                <a className="ghost" href="mailto:hello@le-grub.com?subject=Bon%20cadeau%20No%C3%ABl" data-cta="gift">
-                  Offrir un bon cadeau
+                <a className="ghost" href="https://calendly.com/grub-studio/parlons-de-votre-projet" data-cta="schedule">
+                  Réserver directement
                 </a>
               </div>
               <p className="with">
@@ -278,19 +282,66 @@ export default function LouanneShootingPage() {
             </div>
             <div className="tiers">
               <div className="tier">
+                <img
+                  src="/louanne/shooting/media/shooting-portrait-1.jpg"
+                  width={1200}
+                  height={1500}
+                  alt="Exemple de portrait pro — Grub Studio, Strasbourg"
+                  loading="lazy"
+                  decoding="async"
+                  sizes="(max-width: 820px) 100vw, 340px"
+                />
                 <span className="label">Portrait pro</span>
                 <span className="amt">144 € TTC</span>
                 <p className="muted">Séance au studio, 4 photos retouchées, formats web et HD, livrées sous 5 jours ouvrés.</p>
+                <a
+                  className="ghost tier-cta"
+                  href="mailto:hello@le-grub.com?subject=Bon%20cadeau%20No%C3%ABl%20%E2%80%94%20Portrait%20pro"
+                  data-cta="gift"
+                >
+                  Offrir ce portrait · 144 € TTC
+                </a>
               </div>
-              <div className="tier">
+              <div className="tier featured">
+                <span className="badge">Conseillé pour offrir</span>
+                <img
+                  src="/louanne/shooting/media/shooting-portrait-3.jpg"
+                  width={1200}
+                  height={1500}
+                  alt="Exemple de pack réseaux — Grub Studio, Strasbourg"
+                  loading="lazy"
+                  decoding="async"
+                  sizes="(max-width: 820px) 100vw, 340px"
+                />
                 <span className="label">Pack réseaux · Prix Noël</span>
                 <span className="amt">
                   490 € TTC <small><s>540 €</s></small>
                 </span>
                 <p className="muted">1 h de shooting, 30 photos retouchées dans plusieurs ambiances lumineuses, pour vos réseaux, votre site et vos plaquettes.</p>
+                <a
+                  className="btn tier-cta"
+                  href="mailto:hello@le-grub.com?subject=Bon%20cadeau%20No%C3%ABl%20%E2%80%94%20Pack%20r%C3%A9seaux"
+                  data-cta="gift"
+                >
+                  Offrir ce pack (1 h) · 490 € TTC
+                </a>
               </div>
             </div>
             <p className="muted" style={{ marginTop: 16 }}>Les deux offres existent en bon cadeau, valable toute l’année 2027.</p>
+            <div className="trust">
+              <div>
+                <strong>Réponse sous 24 h</strong>
+                <span className="muted">Par email, en attendant le lien de paiement en ligne</span>
+              </div>
+              <div>
+                <strong>Valable toute l’année 2027</strong>
+                <span className="muted">La personne choisit sa date quand elle veut</span>
+              </div>
+              <div>
+                <strong>Studio à Strasbourg</strong>
+                <span className="muted">91 route des Romains, Parc Gruber</span>
+              </div>
+            </div>
           </section>
 
           <section className="block" aria-labelledby="h-proof">
@@ -348,11 +399,15 @@ export default function LouanneShootingPage() {
           <section className="final" aria-labelledby="h-final">
             <h2 id="h-final">Vos nouvelles photos pro, pour une heure de votre agenda.</h2>
             <div className="actions">
-              <a className="btn" href="https://calendly.com/grub-studio/parlons-de-votre-projet" data-cta="schedule">
-                Réserver mon shooting
+              <a
+                className="btn"
+                href="mailto:hello@le-grub.com?subject=Bon%20cadeau%20No%C3%ABl%20%E2%80%94%20Pack%20r%C3%A9seaux"
+                data-cta="gift"
+              >
+                Offrir le pack réseaux (1 h) · 490 € TTC
               </a>
-              <a className="ghost" href="https://studio.le-grub.com/contact" data-cta="contact">
-                Écrire au studio
+              <a className="ghost" href="https://calendly.com/grub-studio/parlons-de-votre-projet" data-cta="schedule">
+                Réserver directement
               </a>
             </div>
             <div className="contact">
@@ -374,8 +429,12 @@ export default function LouanneShootingPage() {
         </footer>
       </div>
       <div className="sticky">
-        <a className="btn" href="https://calendly.com/grub-studio/parlons-de-votre-projet" data-cta="schedule">
-          Réserver mon shooting
+        <a
+          className="btn"
+          href="mailto:hello@le-grub.com?subject=Bon%20cadeau%20No%C3%ABl%20%E2%80%94%20Pack%20r%C3%A9seaux"
+          data-cta="gift"
+        >
+          Offrir le pack réseaux (1 h) · 490 € TTC
         </a>
       </div>
     </div>
