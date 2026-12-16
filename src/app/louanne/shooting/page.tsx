@@ -4,10 +4,10 @@ import { siteUrl } from "@/lib/site";
 import { LandingClient } from "../_shared/LandingClient";
 
 const PATH = "/louanne/shooting";
-const TITLE = "Portrait corporate dès 120 € HT, shooting photo pro à Strasbourg | Grub Studio";
+const TITLE = "Bon cadeau Noël : shooting photo pro à Strasbourg dès 144 € TTC | Grub Studio";
 const DESCRIPTION =
-  "Des photos pro qui donnent envie de vous contacter : portrait corporate 2 photos retouchées 120 € HT, série de 30 photos pour vos réseaux et votre site 450 € HT. Studio à Strasbourg, photographe qui vous guide.";
-const IMAGE = `${siteUrl}${PATH}/media/shooting.jpg`;
+  "Offrez (ou offrez-vous) un shooting photo au Grub Studio : portrait pro, 4 photos retouchées, 144 € TTC ; pack réseaux, 1 h, 30 photos retouchées, 490 € TTC au lieu de 540 € TTC. Bon cadeau valable toute l’année 2027.";
+const IMAGE = `${siteUrl}${PATH}/media/bon-cadeau.jpg`;
 
 // Campaign landing page (Meta Ads) — deliberately out of the main nav and
 // sitemap, noindex: this is an ad destination, not a site page.
@@ -58,20 +58,19 @@ const schema = [
     url: `${siteUrl}${PATH}`,
     image: IMAGE,
     offers: [
-      { "@type": "Offer", name: "Portrait corporate", price: "120", priceCurrency: "EUR", url: `${siteUrl}${PATH}` },
-      { "@type": "Offer", name: "Série de 30 photos", price: "450", priceCurrency: "EUR", url: `${siteUrl}${PATH}` },
+      { "@type": "Offer", name: "Portrait pro, 4 photos retouchées", price: "144", priceCurrency: "EUR", url: `${siteUrl}${PATH}` },
+      { "@type": "Offer", name: "Pack réseaux, 1 h, 30 photos retouchées", price: "490", priceCurrency: "EUR", url: `${siteUrl}${PATH}` },
     ],
   },
   {
     "@context": "https://schema.org",
     "@type": "VideoObject",
-    name: "Des photos pro qui donnent envie de vous contacter.",
+    name: "Bon cadeau Noël Grub Studio",
     description: DESCRIPTION,
     thumbnailUrl: IMAGE,
-    uploadDate: "2026-11-28",
-    duration: "PT26S",
-    contentUrl: `${siteUrl}${PATH}/media/shooting.mp4`,
-    embedUrl: "https://player.vimeo.com/video/1250840412",
+    uploadDate: "2026-12-15",
+    duration: "PT24S",
+    contentUrl: `${siteUrl}${PATH}/media/bon-cadeau.mp4`,
     publisher: { "@type": "Organization", name: "Grub Studio" },
   },
   {
@@ -91,7 +90,15 @@ const schema = [
         name: "Combien de photos je reçois ?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "2 avec le portrait corporate, 30 avec la série. Toutes retouchées, en formats web et haute définition.",
+          text: "4 avec le portrait pro, 30 avec le pack réseaux. Toutes retouchées, en formats web et haute définition.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Comment marche le bon cadeau ?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Vous l’achetez maintenant, la personne choisit sa date quand elle veut : le bon cadeau est valable toute l’année 2027.",
         },
       },
       {
@@ -144,36 +151,36 @@ export default function LouanneShootingPage() {
         <main id="main">
           <section className="hero" aria-labelledby="h1">
             <div className="copy">
-              <span className="label acc">Photo d’entreprise · Portrait</span>
-              <h1 id="h1">Des photos pro qui donnent envie de vous contacter.</h1>
+              <span className="label acc">Bon cadeau Noël · Photo pro</span>
+              <h1 id="h1">Plus original qu’une box. Plus utile qu’un pull moche.</h1>
               <p className="sub">
-                Portrait pour LinkedIn ou série complète pour vos réseaux et votre site. 45 minutes au studio, un
-                photographe qui vous guide pose par pose, retouche incluse.
+                Offrez (ou offrez-vous) un shooting photo au Grub Studio : portrait pro à 144 € TTC ou pack réseaux
+                (1 h) à 490 € TTC au lieu de 540 €. Un photographe qui guide pose par pose, retouche incluse.
               </p>
               <div className="actions">
                 <a className="btn" href="https://calendly.com/grub-studio/parlons-de-votre-projet" data-cta="schedule">
                   Réserver mon shooting
                 </a>
-                <a className="ghost" href="https://studio.le-grub.com/contact" data-cta="contact">
-                  Poser une question
+                <a className="ghost" href="mailto:hello@le-grub.com?subject=Bon%20cadeau%20No%C3%ABl" data-cta="gift">
+                  Offrir un bon cadeau
                 </a>
               </div>
               <p className="with">
                 <span className="dot" />
-                Avec Louanne, créatrice UGC · 30 min, sans engagement
+                Bon cadeau valable toute l’année 2027
               </p>
             </div>
             <div className="player">
               <video
                 id="pub"
-                src="/louanne/shooting/media/shooting.mp4"
-                poster="/louanne/shooting/media/shooting.jpg"
+                src="/louanne/shooting/media/bon-cadeau.mp4"
+                poster="/louanne/shooting/media/bon-cadeau.jpg"
                 autoPlay
                 muted
                 loop
                 playsInline
                 preload="auto"
-                title="La pub avec Louanne · 26 s"
+                title="Bon cadeau Noël · 24 s"
                 width={720}
                 height={1280}
               />
@@ -181,10 +188,7 @@ export default function LouanneShootingPage() {
                 Activer le son
               </button>
               <div className="cap">
-                <span className="label">La pub avec Louanne · 26 s</span>
-                <a href="https://vimeo.com/1250840412" target="_blank" rel="noopener">
-                  Voir sur Vimeo
-                </a>
+                <span className="label">Bon cadeau Noël · 24 s</span>
               </div>
             </div>
           </section>
@@ -257,7 +261,7 @@ export default function LouanneShootingPage() {
               <div className="step">
                 <span className="n">02</span>
                 <h3>On shoote</h3>
-                <p className="muted">45 min à 1 h au studio. Les 5 premières minutes sont timides, pas les suivantes.</p>
+                <p className="muted">Une séance au studio (1 h pour le pack réseaux). Les 5 premières minutes sont timides, pas les suivantes.</p>
               </div>
               <div className="step">
                 <span className="n">03</span>
@@ -274,20 +278,19 @@ export default function LouanneShootingPage() {
             </div>
             <div className="tiers">
               <div className="tier">
-                <span className="label">Portrait corporate</span>
-                <span className="amt">
-                  <small>DÈS</small>120 € HT
-                </span>
-                <p className="muted">2 photos retouchées, formats web et HD, livrées sous 5 jours ouvrés.</p>
+                <span className="label">Portrait pro</span>
+                <span className="amt">144 € TTC</span>
+                <p className="muted">Séance au studio, 4 photos retouchées, formats web et HD, livrées sous 5 jours ouvrés.</p>
               </div>
               <div className="tier">
-                <span className="label">Série de 30 photos</span>
+                <span className="label">Pack réseaux · Prix Noël</span>
                 <span className="amt">
-                  <small>DÈS</small>450 € HT
+                  490 € TTC <small><s>540 €</s></small>
                 </span>
-                <p className="muted">1 h de shooting, 30 photos retouchées, utilisables sur vos réseaux, votre site et vos plaquettes.</p>
+                <p className="muted">1 h de shooting, 30 photos retouchées dans plusieurs ambiances lumineuses, pour vos réseaux, votre site et vos plaquettes.</p>
               </div>
             </div>
+            <p className="muted" style={{ marginTop: 16 }}>Les deux offres existent en bon cadeau, valable toute l’année 2027.</p>
           </section>
 
           <section className="block" aria-labelledby="h-proof">
@@ -329,7 +332,11 @@ export default function LouanneShootingPage() {
               </details>
               <details>
                 <summary>Combien de photos je reçois ?</summary>
-                <p>2 avec le portrait corporate, 30 avec la série. Toutes retouchées, en formats web et haute définition.</p>
+                <p>4 avec le portrait pro, 30 avec le pack réseaux. Toutes retouchées, en formats web et haute définition.</p>
+              </details>
+              <details>
+                <summary>Comment marche le bon cadeau ?</summary>
+                <p>Vous l’achetez maintenant, la personne choisit sa date quand elle veut : le bon cadeau est valable toute l’année 2027.</p>
               </details>
               <details>
                 <summary>Vous pouvez venir dans nos locaux ?</summary>
