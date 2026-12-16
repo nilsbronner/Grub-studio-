@@ -155,7 +155,7 @@ export default function LouanneShootingPage() {
               <h1 id="h1">Plus original qu’une box. Plus utile qu’un pull moche.</h1>
               <p className="sub">
                 Offrez (ou offrez-vous) un shooting photo au Grub Studio : portrait pro à 144 € TTC ou pack réseaux
-                à 490 € TTC au lieu de 540 €. Un photographe qui guide pose par pose, retouche incluse.
+                (1 h) à 490 € TTC au lieu de 540 €. Un photographe qui guide pose par pose, retouche incluse.
               </p>
               <div className="actions">
                 <a className="btn" href="https://calendly.com/grub-studio/parlons-de-votre-projet" data-cta="schedule">
