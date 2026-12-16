@@ -4,6 +4,7 @@ import { contact } from "@/lib/content/contact";
 import { Reveal } from "@/components/reveal";
 import { EyebrowPill } from "@/components/eyebrow-pill";
 import { ContactForm } from "@/components/contact-form";
+import { BOOKING_URL } from "@/lib/booking";
 import { pageMetadata } from "@/lib/metadata";
 import { cx } from "@/lib/cx";
 import { PAGE_ACCENT_CLASSES } from "@/lib/page-accent";
@@ -29,7 +30,7 @@ export default function ContactPageDe() {
           Antwort innerhalb von 24 Werkstunden. Kostenloses Angebot.
         </p>
         <a
-          href="https://calendly.com/grub-studio/parlons-de-votre-projet?month=2026-09"
+          href={BOOKING_URL}
           target="_blank"
           rel="noopener noreferrer"
           className={cx(

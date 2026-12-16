@@ -4,9 +4,9 @@ import type { ReactNode } from "react";
 import { cx } from "@/lib/cx";
 import { PAGE_ACCENT_CLASSES, type PageAccentKey } from "@/lib/page-accent";
 import { trackPixel } from "@/lib/meta-pixel";
+import { BOOKING_URL } from "@/lib/booking";
 
-export const BOOKING_URL =
-  "https://calendly.com/grub-studio/parlons-de-votre-projet";
+export { BOOKING_URL };
 
 /** Primary "book a call" button for the ad landing pages — sends a Meta "Schedule" event on click. */
 export function BookingButton({

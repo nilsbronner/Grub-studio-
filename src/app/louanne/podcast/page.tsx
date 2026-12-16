@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { jsonLd } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
 import { LandingClient } from "../_shared/LandingClient";
+import { BOOKING_URL } from "@/lib/booking";
 
 const PATH = "/louanne/podcast";
 const TITLE = "Studio podcast à Strasbourg : épisode monté dès 550 € HT | Grub Studio";
@@ -136,7 +137,7 @@ export default function LouannePodcastPage() {
             </svg>
             <span>Grub Studio</span>
           </a>
-          <a className="btn small" href="https://calendly.com/grub-studio/parlons-de-votre-projet" data-cta="schedule">
+          <a className="btn small" href={BOOKING_URL} data-cta="schedule">
             Réserver un créneau
           </a>
         </header>
@@ -151,7 +152,7 @@ export default function LouannePodcastPage() {
                 sous 7 jours avec ses extraits pour vos réseaux.
               </p>
               <div className="actions">
-                <a className="btn" href="https://calendly.com/grub-studio/parlons-de-votre-projet" data-cta="schedule">
+                <a className="btn" href={BOOKING_URL} data-cta="schedule">
                   Réserver mon créneau
                 </a>
                 <a className="ghost" href="https://studio.le-grub.com/contact" data-cta="contact">
@@ -342,7 +343,7 @@ export default function LouannePodcastPage() {
           <section className="final" aria-labelledby="h-final">
             <h2 id="h-final">Votre premier épisode peut être enregistré la semaine prochaine.</h2>
             <div className="actions">
-              <a className="btn" href="https://calendly.com/grub-studio/parlons-de-votre-projet" data-cta="schedule">
+              <a className="btn" href={BOOKING_URL} data-cta="schedule">
                 Réserver mon créneau
               </a>
               <a className="ghost" href="https://studio.le-grub.com/contact" data-cta="contact">
@@ -368,7 +369,7 @@ export default function LouannePodcastPage() {
         </footer>
       </div>
       <div className="sticky">
-        <a className="btn" href="https://calendly.com/grub-studio/parlons-de-votre-projet" data-cta="schedule">
+        <a className="btn" href={BOOKING_URL} data-cta="schedule">
           Réserver mon créneau
         </a>
       </div>
