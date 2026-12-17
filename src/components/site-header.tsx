@@ -16,11 +16,6 @@ import {
   stripLocalePrefix,
 } from "@/lib/content/locale-nav";
 
-// Flip to false to pull /conseil from the nav without deleting the page —
-// its place on the site is still under discussion (brief Oct 9, "en suspens").
-// French-only: /conseil isn't translated yet, so it's never in the en/de nav.
-const CONSEIL_NAV_ENABLED = true;
-
 const cowork = { href: "https://www.le-grub.com/", label: "Grub Cowork" };
 
 function ExternalLinkIcon() {
@@ -46,11 +41,10 @@ export function SiteHeader() {
 
   const locale = localeFromPathname(pathname);
   const frPath = stripLocalePrefix(pathname ?? "/");
-  const links = (
-    locale === "fr" && !CONSEIL_NAV_ENABLED
-      ? NAV_DICT.fr.links.filter((l) => l.href !== "/conseil")
-      : NAV_DICT[locale].links
-  ).map((l) => ({ ...l, href: localizeHref(l.href, locale) }));
+  const links = NAV_DICT[locale].links.map((l) => ({
+    ...l,
+    href: localizeHref(l.href, locale),
+  }));
   const homeHref = localizeHref("/", locale);
 
   return (
@@ -78,7 +72,7 @@ export function SiteHeader() {
                   active ? "text-foreground" : "text-muted"
                 )}
               >
-                {link.href.endsWith("/rush") ? (
+                {link.href.endsWith("/event") ? (
                   <AnimatedHighlight>{link.label}</AnimatedHighlight>
                 ) : (
                   <>
@@ -134,7 +128,7 @@ export function SiteHeader() {
                   : "text-muted"
               )}
             >
-              {link.href.endsWith("/rush") ? (
+              {link.href.endsWith("/event") ? (
                 <AnimatedHighlight>{link.label}</AnimatedHighlight>
               ) : (
                 link.label

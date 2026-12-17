@@ -575,12 +575,12 @@ export function RdvFooter() {
             Réalisations
           </a>
           <a
-            href="https://studio.le-grub.com/rush"
+            href="https://studio.le-grub.com/event"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-foreground"
           >
-            Rush
+            Event
           </a>
           <a
             href="https://studio.le-grub.com/"
