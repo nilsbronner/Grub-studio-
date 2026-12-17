@@ -12,30 +12,10 @@ import { trackPixel } from "@/lib/meta-pixel";
  */
 export function LandingClient({ slug }: { slug: string }) {
   useEffect(() => {
-    // UTM passthrough onto every Calendly link, only for params actually
-    // present on this landing page's URL — no invented defaults.
-    const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content"];
-    const params = new URLSearchParams(window.location.search);
-    const utm: Record<string, string> = {};
-    UTM_KEYS.forEach((k) => {
-      const v = params.get(k);
-      if (v) utm[k] = v;
-    });
-    if (Object.keys(utm).length) {
-      document
-        .querySelectorAll<HTMLAnchorElement>('a[href^="https://calendly.com"]')
-        .forEach((a) => {
-          try {
-            const u = new URL(a.href);
-            Object.entries(utm).forEach(([k, v]) => u.searchParams.set(k, v));
-            a.href = u.toString();
-          } catch {
-            // malformed href: leave it alone rather than break the CTA
-          }
-        });
-    }
-
-    // Standard Meta events on the CTA buttons.
+    // Standard Meta events on the CTA buttons. (The booking link used to
+    // get UTM params appended here for Calendly; the Google Calendar link
+    // that replaced it takes no query parameters, so that passthrough is
+    // gone — nothing to append it to.)
     const onClick = (e: Event) => {
       const el = e.currentTarget as HTMLElement;
       const cta = el.getAttribute("data-cta");

@@ -227,7 +227,7 @@ const WHEN_OPTIONS = [
 
 type Step = "form" | "sending" | "done";
 
-/** Two-step lead form: coordinates first, then the Calendly handoff for the slot. */
+/** Two-step lead form: coordinates first, then the booking-page handoff for the slot. */
 export function LeadForm() {
   const [step, setStep] = useState<Step>("form");
   const [values, setValues] = useState({
@@ -321,7 +321,7 @@ export function LeadForm() {
           Ouvrir l&rsquo;agenda →
         </a>
         <p className="mt-3 text-xs text-muted">
-          calendly.com/grub-studio/parlons-de-votre-projet
+          {BOOKING_URL.replace(/^https?:\/\//, "")}
         </p>
       </div>
     );
@@ -575,12 +575,12 @@ export function RdvFooter() {
             Réalisations
           </a>
           <a
-            href="https://studio.le-grub.com/rush"
+            href="https://studio.le-grub.com/event"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-foreground"
           >
-            Rush
+            Event
           </a>
           <a
             href="https://studio.le-grub.com/"

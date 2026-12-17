@@ -4,6 +4,8 @@ import { contact } from "@/lib/content/contact";
 import { Reveal } from "@/components/reveal";
 import { EyebrowPill } from "@/components/eyebrow-pill";
 import { ContactForm } from "@/components/contact-form";
+import { BOOKING_URL } from "@/lib/booking";
+import { ConseilForm } from "@/components/conseil-form";
 import { pageMetadata } from "@/lib/metadata";
 import { cx } from "@/lib/cx";
 import { PAGE_ACCENT_CLASSES } from "@/lib/page-accent";
@@ -28,7 +30,7 @@ export default function ContactPage() {
           Réponse sous 24 h ouvrées. Devis gratuit.
         </p>
         <a
-          href="https://calendly.com/grub-studio/parlons-de-votre-projet?month=2026-09"
+          href={BOOKING_URL}
           target="_blank"
           rel="noopener noreferrer"
           className={cx(
@@ -105,6 +107,23 @@ export default function ContactPage() {
           </Reveal>
         </div>
       </div>
+
+      <section id="conseil" className="mt-20 max-w-2xl scroll-mt-24 border-t border-border pt-12">
+        <Reveal>
+          <EyebrowPill>Gratuit</EyebrowPill>
+          <h2 className="mt-4 text-xl font-medium tracking-tight sm:text-2xl">
+            Besoin d&rsquo;un avis plutôt que d&rsquo;un devis ?
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-muted">
+            Grub Conseil : un audit gratuit sur le sujet de votre choix.
+            Quelques questions, une réponse personnalisée de Nils avec des
+            recommandations concrètes. Sans engagement.
+          </p>
+        </Reveal>
+        <Reveal delay={0.05} className="mt-8">
+          <ConseilForm />
+        </Reveal>
+      </section>
     </div>
   );
 }

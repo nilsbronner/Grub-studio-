@@ -16,6 +16,16 @@ const nextConfig: NextConfig = {
         destination: "/politique-de-confidentialite",
         permanent: true,
       },
+      {
+        source: "/rush",
+        destination: "/event",
+        permanent: true,
+      },
+      {
+        source: "/conseil",
+        destination: "/contact",
+        permanent: true,
+      },
     ];
   },
 };

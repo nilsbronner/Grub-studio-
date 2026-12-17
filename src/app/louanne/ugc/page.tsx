@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { jsonLd } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
 import { LandingClient } from "../_shared/LandingClient";
+import { BOOKING_URL } from "@/lib/booking";
 
 const PATH = "/louanne/ugc";
 const TITLE = "Vidéos UGC qui vendent, tournées en studio à Strasbourg | Grub Studio";
@@ -133,7 +134,7 @@ export default function LouanneUgcPage() {
             </svg>
             <span>Grub Studio</span>
           </a>
-          <a className="btn small" href="https://calendly.com/grub-studio/parlons-de-votre-projet" data-cta="schedule">
+          <a className="btn small" href={BOOKING_URL} data-cta="schedule">
             Réserver un créneau
           </a>
         </header>
@@ -148,7 +149,7 @@ export default function LouanneUgcPage() {
                 passer en publicité, sans gérer un seul tournage.
               </p>
               <div className="actions">
-                <a className="btn" href="https://calendly.com/grub-studio/parlons-de-votre-projet" data-cta="schedule">
+                <a className="btn" href={BOOKING_URL} data-cta="schedule">
                   Réserver ma session UGC
                 </a>
                 <a className="ghost" href="https://studio.le-grub.com/contact" data-cta="contact">
@@ -338,7 +339,7 @@ export default function LouanneUgcPage() {
           <section className="final" aria-labelledby="h-final">
             <h2 id="h-final">Une session de tournage. Un mois de publicités qui tournent.</h2>
             <div className="actions">
-              <a className="btn" href="https://calendly.com/grub-studio/parlons-de-votre-projet" data-cta="schedule">
+              <a className="btn" href={BOOKING_URL} data-cta="schedule">
                 Réserver ma session UGC
               </a>
               <a className="ghost" href="https://studio.le-grub.com/contact" data-cta="contact">
@@ -364,7 +365,7 @@ export default function LouanneUgcPage() {
         </footer>
       </div>
       <div className="sticky">
-        <a className="btn" href="https://calendly.com/grub-studio/parlons-de-votre-projet" data-cta="schedule">
+        <a className="btn" href={BOOKING_URL} data-cta="schedule">
           Réserver ma session UGC
         </a>
       </div>

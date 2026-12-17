@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { jsonLd } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
 import { LandingClient } from "../_shared/LandingClient";
+import { BOOKING_URL } from "@/lib/booking";
 
 const PATH = "/louanne/shooting";
 const TITLE = "Bon cadeau Noël : shooting photo pro à Strasbourg dès 144 € TTC | Grub Studio";
@@ -143,7 +144,7 @@ export default function LouanneShootingPage() {
             </svg>
             <span>Grub Studio</span>
           </a>
-          <a className="btn small" href="https://calendly.com/grub-studio/parlons-de-votre-projet" data-cta="schedule">
+          <a className="btn small" href={BOOKING_URL} data-cta="schedule">
             Réserver un créneau
           </a>
         </header>
@@ -165,7 +166,7 @@ export default function LouanneShootingPage() {
                 >
                   Offrir le pack réseaux (1 h) · 490 € TTC
                 </a>
-                <a className="ghost" href="https://calendly.com/grub-studio/parlons-de-votre-projet" data-cta="schedule">
+                <a className="ghost" href={BOOKING_URL} data-cta="schedule">
                   Réserver directement
                 </a>
               </div>
@@ -406,7 +407,7 @@ export default function LouanneShootingPage() {
               >
                 Offrir le pack réseaux (1 h) · 490 € TTC
               </a>
-              <a className="ghost" href="https://calendly.com/grub-studio/parlons-de-votre-projet" data-cta="schedule">
+              <a className="ghost" href={BOOKING_URL} data-cta="schedule">
                 Réserver directement
               </a>
             </div>

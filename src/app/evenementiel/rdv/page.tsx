@@ -458,7 +458,7 @@ export default async function EvenementielRdvPage() {
         </Reveal>
         <p className="mt-7 text-sm">
           <a
-            href="https://studio.le-grub.com/rush"
+            href="https://studio.le-grub.com/event"
             target="_blank"
             rel="noopener noreferrer"
             className="underline underline-offset-4"

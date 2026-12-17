@@ -1,11 +1,18 @@
 import { siteUrl } from "@/lib/site";
 import { contact } from "@/lib/content/contact";
 
-/** Public profiles used as `sameAs` — helps Google tie the site, the Business Profile and the socials to one entity. */
+/**
+ * Public profiles used as `sameAs` — helps Google tie the site, the Business
+ * Profile and the socials to one entity. Kept in sync with the accounts
+ * actually run for Grub Studio (confirmed via the connected Metricool
+ * brand), not the Grub coworking space's own profiles.
+ */
 export const sameAs = [
-  "https://www.instagram.com/le_grub_coworking/",
+  "https://www.instagram.com/grub_studio_cie/",
+  "https://www.tiktok.com/@grub_studio",
+  "https://www.facebook.com/110057547951688",
+  "https://www.youtube.com/channel/UC_IAb_Y0ceZe0RijgKWVVCA",
   "https://www.linkedin.com/company/le-grub",
-  "https://www.youtube.com/@legrub3693",
   "https://www.le-grub.com/",
 ];
 
@@ -57,11 +64,6 @@ export const businessJsonLd = {
     "Photographie d'entreprise",
     "Podcast vidéo",
   ],
-  parentOrganization: {
-    "@type": "Organization",
-    name: "LE GRUB",
-    url: "https://www.le-grub.com/",
-  },
   founder: { "@type": "Person", name: contact.name },
   sameAs,
 };
