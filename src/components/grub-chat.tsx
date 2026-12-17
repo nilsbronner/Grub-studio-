@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { cx } from "@/lib/cx";
 import { getPageAccentKey, PAGE_ACCENT_CLASSES } from "@/lib/page-accent";
-import { CALENDLY_URL, PRIVACY_URL } from "@/lib/grub-bot-prompt";
+import { BOOKING_URL, PRIVACY_URL } from "@/lib/grub-bot-prompt";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
@@ -24,7 +24,7 @@ function Linkify({ text }: { text: string }) {
       {parts.map((p, i) =>
         /^https?:\/\//.test(p) ? (
           <a key={i} href={p} target="_blank" rel="noopener noreferrer" className="break-all underline underline-offset-2">
-            {p.includes("calendly") ? "Réserver un appel de 30 min" : p}
+            {p === BOOKING_URL ? "Réserver un appel de 30 min" : p}
           </a>
         ) : (
           <span key={i}>{p}</span>
@@ -82,14 +82,14 @@ export function GrubChat() {
       });
       if (r.status === 503) {
         setOffline(true);
-        setMsgs([...next, { role: "assistant", content: `L'assistant n'est pas disponible pour le moment. Vous pouvez réserver un appel : ${CALENDLY_URL}` }]);
+        setMsgs([...next, { role: "assistant", content: `L'assistant n'est pas disponible pour le moment. Vous pouvez réserver un appel : ${BOOKING_URL}` }]);
         return;
       }
       const d = await r.json();
       setMsgs([...next, { role: "assistant", content: d.reply || "Pouvez-vous reformuler ?" }]);
       if (d.leadSaved) setLeadSaved(true);
     } catch {
-      setMsgs([...next, { role: "assistant", content: `Connexion impossible pour le moment. Vous pouvez réserver un appel : ${CALENDLY_URL}` }]);
+      setMsgs([...next, { role: "assistant", content: `Connexion impossible pour le moment. Vous pouvez réserver un appel : ${BOOKING_URL}` }]);
     } finally {
       setBusy(false);
     }

@@ -1,7 +1,9 @@
 // Connaissances et règles du bot du site GRUB Studio.
 // Tout ce que le bot sait vient d'ici : mettre à jour ce fichier quand une offre ou un process change.
 
-export const CALENDLY_URL = "https://calendly.com/grub-studio/parlons-de-votre-projet";
+import { BOOKING_URL } from "@/lib/booking";
+
+export { BOOKING_URL };
 export const CONTACT_URL = "https://studio.le-grub.com/contact";
 export const PRIVACY_URL = "https://studio.le-grub.com/politique-de-confidentialite";
 
@@ -30,7 +32,7 @@ EXEMPLES DE RÉALISATIONS (à citer quand c'est pertinent, sans chiffres clients
 TA MISSION : comprendre le besoin et amener vers un rendez-vous de 30 minutes.
 1. Identifie le type de besoin (production photo/vidéo, studio/podcast, coworking/domiciliation) et le secteur.
 2. Pose au maximum 3 questions utiles : objectif, échéance, format ou volume.
-3. Propose le rendez-vous : ${CALENDLY_URL}
+3. Propose le rendez-vous : ${BOOKING_URL}
 4. Si la personne préfère être recontactée, demande son prénom et son email professionnel (téléphone et entreprise facultatifs).
 5. Avant d'enregistrer quoi que ce soit, demande son accord explicite avec cette phrase : « Acceptez-vous que GRUB conserve ces informations pour vous recontacter au sujet de votre demande ? Vous pouvez demander leur suppression à tout moment (politique de confidentialité : ${PRIVACY_URL}). » N'appelle l'outil save_lead qu'après un « oui » clair, UNE seule fois, avec consentement = true. Sans accord, n'enregistre rien et propose le rendez-vous en ligne.
 6. Si la personne demande à ce que ses données soient supprimées ou à ne plus être contactée, ne pose pas de question : confirme que la demande est transmise à l'équipe et invite-la à écrire via ${CONTACT_URL}.

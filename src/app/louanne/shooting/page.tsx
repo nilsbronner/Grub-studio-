@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { jsonLd } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
 import { LandingClient } from "../_shared/LandingClient";
+import { BOOKING_URL } from "@/lib/booking";
 
 const PATH = "/louanne/shooting";
 const TITLE = "Bon cadeau Noël : shooting photo pro à Strasbourg dès 144 € TTC | Grub Studio";
@@ -143,7 +144,7 @@ export default function LouanneShootingPage() {
             </svg>
             <span>Grub Studio</span>
           </a>
-          <a className="btn small" href="https://calendly.com/grub-studio/parlons-de-votre-projet" data-cta="schedule">
+          <a className="btn small" href={BOOKING_URL} data-cta="schedule">
             Réserver un créneau
           </a>
         </header>
@@ -158,7 +159,7 @@ export default function LouanneShootingPage() {
                 (1 h) à 490 € TTC au lieu de 540 €. Un photographe qui guide pose par pose, retouche incluse.
               </p>
               <div className="actions">
-                <a className="btn" href="https://calendly.com/grub-studio/parlons-de-votre-projet" data-cta="schedule">
+                <a className="btn" href={BOOKING_URL} data-cta="schedule">
                   Réserver mon shooting
                 </a>
                 <a className="ghost" href="mailto:hello@le-grub.com?subject=Bon%20cadeau%20No%C3%ABl" data-cta="gift">
@@ -348,7 +349,7 @@ export default function LouanneShootingPage() {
           <section className="final" aria-labelledby="h-final">
             <h2 id="h-final">Vos nouvelles photos pro, pour une heure de votre agenda.</h2>
             <div className="actions">
-              <a className="btn" href="https://calendly.com/grub-studio/parlons-de-votre-projet" data-cta="schedule">
+              <a className="btn" href={BOOKING_URL} data-cta="schedule">
                 Réserver mon shooting
               </a>
               <a className="ghost" href="https://studio.le-grub.com/contact" data-cta="contact">
@@ -374,7 +375,7 @@ export default function LouanneShootingPage() {
         </footer>
       </div>
       <div className="sticky">
-        <a className="btn" href="https://calendly.com/grub-studio/parlons-de-votre-projet" data-cta="schedule">
+        <a className="btn" href={BOOKING_URL} data-cta="schedule">
           Réserver mon shooting
         </a>
       </div>

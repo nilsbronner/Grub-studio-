@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { SYSTEM_PROMPT, SAVE_LEAD_TOOL, CALENDLY_URL, PRIVACY_URL } from "@/lib/grub-bot-prompt";
+import { SYSTEM_PROMPT, SAVE_LEAD_TOOL, BOOKING_URL, PRIVACY_URL } from "@/lib/grub-bot-prompt";
 
 // Bot prospects du site. Un lead accepté passe par /api/contact (fiche projet dans
 // Grub Gestion + mail de notification via Resend), comme le formulaire de contact.
@@ -69,7 +69,7 @@ async function sendAck(lead: Lead) {
         <p>Bonjour ${esc(lead.prenom)},</p>
         <p>Merci pour votre message. Nous avons bien noté votre besoin :</p>
         <p style="padding:10px 14px;background:#f5f6f8;border-radius:6px">${esc(lead.besoin)}</p>
-        <p>L'équipe revient vers vous très vite. Pour fixer directement un échange de 30 minutes : <a href="${CALENDLY_URL}">réserver un appel</a>.</p>
+        <p>L'équipe revient vers vous très vite. Pour fixer directement un échange de 30 minutes : <a href="${BOOKING_URL}">réserver un appel</a>.</p>
         <p>À très bientôt,<br>L'équipe Grub Studio<br><a href="https://studio.le-grub.com">studio.le-grub.com</a></p>
         <p style="font-size:12px;color:#777">Vos informations servent uniquement à vous recontacter au sujet de votre demande (LE GRUB SAS, 91 route des Romains, Strasbourg). Vous pouvez demander leur consultation ou leur suppression en répondant à ce mail. <a href="${PRIVACY_URL}" style="color:#777">Politique de confidentialité</a></p></div>`,
     }),
@@ -135,7 +135,7 @@ export async function POST(request: Request) {
 
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
   if (limited(ip))
-    return NextResponse.json({ reply: `Vous avez envoyé beaucoup de messages. Réessayez dans quelques minutes, ou réservez un appel : ${CALENDLY_URL}` }, { status: 429 });
+    return NextResponse.json({ reply: `Vous avez envoyé beaucoup de messages. Réessayez dans quelques minutes, ou réservez un appel : ${BOOKING_URL}` }, { status: 429 });
 
   let body: { messages?: Msg[]; leadSaved?: boolean };
   try { body = await request.json(); } catch { return NextResponse.json({ error: "invalid_json" }, { status: 400 }); }
@@ -180,6 +180,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ reply: "Merci ! L'équipe revient vers vous rapidement.", leadSaved });
   } catch (e) {
     console.error(e);
-    return NextResponse.json({ reply: `Je rencontre un souci technique. Vous pouvez réserver un appel directement : ${CALENDLY_URL}` });
+    return NextResponse.json({ reply: `Je rencontre un souci technique. Vous pouvez réserver un appel directement : ${BOOKING_URL}` });
   }
 }
