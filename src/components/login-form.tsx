@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, useSyncExternalStore, type FormEvent } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -25,6 +25,8 @@ type Status =
   | "unavailable"
   | "opening";
 
+const sansAbonnement = () => () => {};
+
 /**
  * Connexion à Grub OS depuis le site. Vérifie l'email et le mot de passe
  * auprès de Grub OS, puis y envoie le visiteur déjà connecté : la session
@@ -35,6 +37,14 @@ type Status =
 export function LoginForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [visible, setVisible] = useState(false);
+  // Faux tant que la page n'est pas interactive : le bouton reste alors inactif,
+  // pour qu'un envoi trop rapide ne parte jamais par le formulaire brut du
+  // navigateur (qui mettrait le mot de passe dans l'adresse de la page).
+  const pret = useSyncExternalStore(
+    sansAbonnement,
+    () => true,
+    () => false
+  );
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -92,7 +102,7 @@ export function LoginForm() {
   };
 
   return (
-    <form onSubmit={onSubmit} aria-busy={busy}>
+    <form onSubmit={onSubmit} method="post" aria-busy={busy}>
       <div className="titre-sas">
         <small>Grub OS en ligne</small>
         <h1>Connexion</h1>
@@ -165,7 +175,7 @@ export function LoginForm() {
         </p>
       )}
 
-      <button type="submit" className="primaire" disabled={busy}>
+      <button type="submit" className="primaire" disabled={busy || !pret}>
         {status === "sending"
           ? "Connexion en cours…"
           : status === "opening"
