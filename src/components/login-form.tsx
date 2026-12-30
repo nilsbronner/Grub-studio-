@@ -1,25 +1,40 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
+import {
+  ArrowRight,
+  AtSign,
+  CircleHelp,
+  Eye,
+  EyeOff,
+  KeyRound,
+  LoaderCircle,
+} from "lucide-react";
 import {
   GRUB_OS_AUTH_URL,
   GRUB_OS_PUBLISHABLE_KEY,
   GRUB_OS_URL,
 } from "@/lib/grub-os";
 
-type Status = "idle" | "sending" | "refused" | "unavailable" | "opening";
-
-const INPUT_CLASS =
-  "w-full border-b border-border bg-transparent py-2 text-sm outline-none transition-colors focus:border-accent";
+type Status =
+  | "idle"
+  | "sending"
+  | "refused"
+  | "limited"
+  | "unavailable"
+  | "opening";
 
 /**
  * Connexion à Grub OS depuis le site. Vérifie l'email et le mot de passe
  * auprès de Grub OS, puis y envoie le visiteur déjà connecté : la session
  * passe dans le fragment d'URL (jamais transmis à un serveur), que Grub OS
  * lit à l'arrivée. Ce que le compte peut voir est décidé par Grub OS.
+ * Le formulaire reprend celui de Grub OS (styles dans app/connexion/connexion.css).
  */
 export function LoginForm() {
   const [status, setStatus] = useState<Status>("idle");
+  const [visible, setVisible] = useState(false);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -33,10 +48,14 @@ export function LoginForm() {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          email: String(data.get("email") ?? "").trim(),
-          password: String(data.get("password") ?? ""),
+          email: String(data.get("identifiant") ?? "").trim(),
+          password: String(data.get("mdp") ?? ""),
         }),
       });
+      if (res.status === 429) {
+        setStatus("limited");
+        return;
+      }
       if (res.status === 400 || res.status === 401 || res.status === 403) {
         setStatus("refused");
         return;
@@ -68,62 +87,104 @@ export function LoginForm() {
   }
 
   const busy = status === "sending" || status === "opening";
+  const effacer = () => {
+    if (status !== "idle" && !busy) setStatus("idle");
+  };
 
   return (
-    <form onSubmit={onSubmit} className="space-y-5">
-      <label className="block">
-        <span className="text-xs uppercase tracking-[0.15em] text-muted">
-          Email
-        </span>
-        <input
-          required
-          name="email"
-          type="email"
-          autoComplete="username"
-          className={`mt-1 ${INPUT_CLASS}`}
-        />
-      </label>
-      <label className="block">
-        <span className="text-xs uppercase tracking-[0.15em] text-muted">
-          Mot de passe
-        </span>
-        <input
-          required
-          name="password"
-          type="password"
-          autoComplete="current-password"
-          className={`mt-1 ${INPUT_CLASS}`}
-        />
-      </label>
+    <form onSubmit={onSubmit} aria-busy={busy}>
+      <div className="titre-sas">
+        <small>Grub OS en ligne</small>
+        <h1>Connexion</h1>
+        <p>
+          Utilisez votre compte Grub. Votre espace équipe, prestataire ou client
+          s&rsquo;ouvre automatiquement.
+        </p>
+      </div>
 
-      <button
-        type="submit"
-        disabled={busy}
-        className="group flex items-center gap-3 border border-border px-5 py-3 text-sm uppercase tracking-[0.15em] transition-all duration-300 hover:border-accent hover:text-accent disabled:opacity-50"
-      >
+      <div className="champ-sas">
+        <label htmlFor="identifiant">Adresse e-mail</label>
+        <div>
+          <AtSign />
+          <input
+            id="identifiant"
+            name="identifiant"
+            type="email"
+            required
+            autoComplete="username"
+            autoCapitalize="none"
+            spellCheck={false}
+            enterKeyHint="next"
+            maxLength={254}
+            placeholder="vous@exemple.fr"
+            onChange={effacer}
+          />
+        </div>
+      </div>
+
+      <div className="champ-sas">
+        <label htmlFor="mdp">Mot de passe</label>
+        <div>
+          <KeyRound />
+          <input
+            id="mdp"
+            name="mdp"
+            type={visible ? "text" : "password"}
+            required
+            autoComplete="current-password"
+            enterKeyHint="go"
+            placeholder="Votre mot de passe"
+            onChange={effacer}
+          />
+          <button
+            type="button"
+            className="voir-mdp"
+            aria-label={`${visible ? "Masquer" : "Afficher"} le mot de passe`}
+            onClick={() => setVisible(!visible)}
+          >
+            {visible ? <EyeOff /> : <Eye />}
+          </button>
+        </div>
+      </div>
+
+      {status === "refused" && (
+        <p role="alert">
+          Connexion refusée. Vérifiez votre adresse e-mail et votre mot de passe
+          Grub.
+        </p>
+      )}
+      {status === "limited" && (
+        <p role="alert">
+          Trop de tentatives. Patientez quelques minutes avant de réessayer.
+        </p>
+      )}
+      {status === "unavailable" && (
+        <p role="alert">
+          Connexion momentanément indisponible. Réessayez, ou ouvrez{" "}
+          <a href={GRUB_OS_URL}>Grub OS directement</a>.
+        </p>
+      )}
+
+      <button type="submit" className="primaire" disabled={busy}>
         {status === "sending"
-          ? "Connexion..."
+          ? "Connexion en cours…"
           : status === "opening"
-            ? "Ouverture de Grub OS..."
+            ? "Ouverture de Grub OS…"
             : "Se connecter"}
-        <span className="transition-transform duration-300 group-hover:translate-x-1">
-          →
-        </span>
+        {busy ? <LoaderCircle className="tourne" /> : <ArrowRight />}
       </button>
 
-      <p aria-live="polite" className="min-h-5 text-sm text-muted">
-        {status === "refused" &&
-          "Email ou mot de passe incorrect. Vérifiez vos identifiants, ou demandez-les à votre contact chez Grub."}
-        {status === "unavailable" && (
-          <>
-            Connexion momentanément indisponible. Réessayez, ou ouvrez{" "}
-            <a href={GRUB_OS_URL} className="text-accent underline">
-              Grub OS directement
-            </a>
-            .
-          </>
-        )}
-      </p>
+      <details>
+        <summary>
+          <CircleHelp />
+          Besoin d&rsquo;aide pour vous connecter ?
+        </summary>
+        <p>
+          Les accès sont créés par le studio. Si vous n&rsquo;avez pas de compte
+          ou si vous avez oublié votre mot de passe,{" "}
+          <Link href="/contact">contactez-nous</Link>.
+        </p>
+      </details>
     </form>
   );
 }

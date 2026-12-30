@@ -1,0 +1,300 @@
+/* Page de connexion à l'image de l'écran d'accès de Grub OS (mêmes couleurs, même carte, même logo). */
+.sas-grub {
+  flex: 1;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 440px) minmax(360px, 456px);
+  align-items: center;
+  align-content: center;
+  justify-content: center;
+  gap: clamp(35px, 8vw, 144px);
+  padding: clamp(24px, 5vw, 84px);
+  background: radial-gradient(ellipse at 29% 42%, #262036, transparent 58%), #101115;
+  color: #faf8f8;
+  color-scheme: dark;
+  font-family: var(--font-geist-sans), "Segoe UI", sans-serif;
+}
+.sas-grub section,
+.sas-grub form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+}
+.sas-grub section {
+  gap: 20px;
+  align-self: stretch;
+  justify-content: space-between;
+}
+.sas-grub .logo-sas {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+}
+.sas-grub .logo-sas svg {
+  width: 36px;
+  height: 40px;
+}
+.sas-grub .motif-sas {
+  width: 100%;
+  height: clamp(160px, 24vh, 240px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 13px;
+  transform: rotate(-12deg);
+  margin-block: 24px;
+}
+.sas-grub .motif-sas div {
+  height: 20%;
+  border-radius: 120px;
+  background: linear-gradient(90deg, #6e3fc8, #a189fa);
+  width: 45%;
+  margin-left: 14%;
+  box-shadow:
+    inset 0 2px 3px #ffffff38,
+    0 8px 18px #09081138;
+}
+.sas-grub .motif-sas div:nth-child(2) {
+  width: 85%;
+  background: linear-gradient(90deg, #ac1a73, #fe6bbe);
+}
+.sas-grub .motif-sas div:nth-child(3) {
+  width: 80%;
+  background: linear-gradient(90deg, #f09f21, #ffe164);
+  margin: 0;
+}
+.sas-grub .motif-sas div:nth-child(4) {
+  width: 34%;
+  background: linear-gradient(90deg, #2c8a9b, #83e4f6);
+  margin-left: 43%;
+}
+.sas-grub section strong {
+  display: block;
+  font-size: clamp(30px, 3.8vw, 48px);
+  line-height: 1.04;
+  letter-spacing: -0.06em;
+}
+.sas-grub p {
+  font-size: 16px;
+  line-height: 1.58;
+  color: #b9b8c5;
+  margin: 0;
+}
+.sas-grub .texte-sas p {
+  margin-top: 12px;
+  max-width: 375px;
+}
+.sas-grub form {
+  gap: 22px;
+  background: linear-gradient(142deg, #202128, #18191e 70%);
+  border: 1px solid #34353d;
+  border-radius: 22px;
+  padding: clamp(25px, 3.6vw, 42px);
+  box-shadow: 0 24px 60px #0003;
+}
+.sas-grub h1 {
+  font-size: 35px;
+  font-weight: 700;
+  margin: 8px 0;
+  color: #faf9f7;
+  line-height: 1.13;
+  letter-spacing: -0.05em;
+}
+.sas-grub small,
+.sas-grub a {
+  color: #ffda44;
+  font-weight: 650;
+  font-size: 12px;
+}
+.sas-grub .titre-sas small {
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+}
+.sas-grub .titre-sas p {
+  font-size: 15px;
+}
+.sas-grub a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sas-grub .champ-sas {
+  display: grid;
+  gap: 8px;
+}
+.sas-grub label {
+  font-size: 14px;
+  color: #edebf1;
+}
+.sas-grub .champ-sas > div {
+  position: relative;
+}
+.sas-grub svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+.sas-grub .champ-sas > div > svg {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #aaaab5;
+  pointer-events: none;
+}
+.sas-grub input {
+  background: #121317;
+  border-radius: 11px;
+  width: 100%;
+  height: 52px;
+  border: 1px solid #3c3e49;
+  padding: 0 12px 0 44px;
+  color: white;
+  font: inherit;
+  font-size: 16px;
+}
+.sas-grub input#mdp {
+  padding-right: 52px;
+}
+.sas-grub input::placeholder {
+  color: #9698a5;
+}
+.sas-grub .voir-mdp {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  height: 46px;
+  width: 46px;
+  display: grid;
+  place-items: center;
+  color: #c5c6d3;
+  background: transparent;
+  border: 0;
+  border-radius: 9px;
+  cursor: pointer;
+}
+.sas-grub .voir-mdp:hover {
+  background: #ffffff12;
+}
+.sas-grub button.primaire {
+  background: #ffda44;
+  color: #101114;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 11px;
+  min-height: 50px;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+.sas-grub button.primaire:hover {
+  filter: brightness(1.06);
+}
+.sas-grub button.primaire:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+.sas-grub .tourne {
+  animation: sas-grub-tourne 0.9s linear infinite;
+}
+@keyframes sas-grub-tourne {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.sas-grub p[role="alert"] {
+  padding: 12px 14px;
+  border: 1px solid #f98b803d;
+  background: #591c203d;
+  color: #ffb7a9;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.sas-grub p[role="alert"] a {
+  font-size: inherit;
+}
+.sas-grub details {
+  border-top: 1px solid #373840;
+  padding-top: 10px;
+}
+.sas-grub summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  font-size: 14px;
+  color: #ceced8;
+  cursor: pointer;
+  list-style: none;
+}
+.sas-grub summary::-webkit-details-marker {
+  display: none;
+}
+.sas-grub summary::after {
+  content: "+";
+  font-size: 19px;
+  margin-left: auto;
+}
+.sas-grub details[open] summary::after {
+  content: "−";
+}
+.sas-grub details p {
+  font-size: 13px;
+  margin: 6px 0;
+}
+.sas-grub details p a {
+  font-size: inherit;
+}
+.sas-grub .retour-sas {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: #b9b8c5;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.sas-grub .retour-sas:hover {
+  color: #faf8f8;
+}
+.sas-grub :is(button, input, summary, a):focus-visible {
+  outline: 2px solid #ffda44;
+  outline-offset: 3px;
+}
+@media (max-width: 850px), (max-height: 550px) {
+  .sas-grub {
+    grid-template-columns: minmax(0, 472px);
+    padding: clamp(16px, 4vw, 36px);
+    gap: 20px;
+  }
+  .sas-grub section .texte-sas,
+  .sas-grub section .motif-sas {
+    display: none;
+  }
+  .sas-grub section {
+    align-items: center;
+    gap: 4px;
+  }
+  .sas-grub .logo-sas {
+    justify-content: center;
+  }
+  .sas-grub form {
+    gap: 18px;
+  }
+  .sas-grub h1 {
+    font-size: 29px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sas-grub .tourne {
+    animation: none;
+  }
+}

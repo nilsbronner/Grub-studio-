@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Reveal } from "@/components/reveal";
-import { EyebrowPill } from "@/components/eyebrow-pill";
+import { ArrowLeft } from "lucide-react";
 import { LoginForm } from "@/components/login-form";
 import { pageMetadata } from "@/lib/metadata";
+import "./connexion.css";
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -15,63 +15,50 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const SPACES = [
-  {
-    name: "Client",
-    body: "Vos projets, les versions à regarder et vos retours.",
-  },
-  {
-    name: "Prestataire",
-    body: "Les projets et les tâches qui vous sont confiés.",
-  },
-  {
-    name: "Équipe",
-    body: "Tout le studio : projets, clients, planning, régie.",
-  },
-];
+/** Le logo de Grub OS (quatre barres), tracé ici pour ne dépendre d'aucun fichier. */
+function LogoGrubOS() {
+  return (
+    <svg viewBox="0 0 220 245" aria-hidden="true">
+      <rect x="40" y="8" width="76" height="44" rx="22" fill="#5035a9" />
+      <rect x="40" y="68" width="177" height="44" rx="22" fill="#d73096" />
+      <rect x="0" y="128" width="176" height="44" rx="22" fill="#fad02c" />
+      <rect x="100" y="190" width="76" height="44" rx="22" fill="#57c2e7" />
+    </svg>
+  );
+}
 
+/**
+ * Page de connexion à l'image de l'écran d'accès de Grub OS : même fond,
+ * même logo, même carte. Elle s'affiche sans le menu ni le pied de page du
+ * site (voir BARE_PREFIXES dans site-chrome.tsx).
+ */
 export default function ConnexionPage() {
   return (
-    <div className="mx-auto max-w-5xl px-5 py-12 sm:px-8 sm:py-16">
-      <Reveal>
-        <EyebrowPill>Grub OS</EyebrowPill>
-        <h1 className="mt-4 text-2xl font-medium tracking-tight sm:text-4xl">
-          Connexion à votre espace.
-        </h1>
-        <p className="mt-3 max-w-xl text-sm text-muted">
-          Un seul formulaire pour tous les comptes. Une fois connecté, Grub OS
-          s&rsquo;ouvre sur l&rsquo;espace qui correspond au vôtre.
-        </p>
-      </Reveal>
-
-      <div className="mt-10 grid gap-12 sm:grid-cols-[1fr_300px] sm:items-start">
-        <Reveal delay={0.05} className="max-w-md">
-          <LoginForm />
-        </Reveal>
-
-        <Reveal delay={0.1}>
-          <ul className="space-y-5 border-t border-border pt-6 sm:border-l sm:border-t-0 sm:pl-8 sm:pt-0">
-            {SPACES.map((space) => (
-              <li key={space.name}>
-                <p className="font-mono text-xs uppercase tracking-[0.2em]">
-                  {space.name}
-                </p>
-                <p className="mt-1 text-sm text-muted">{space.body}</p>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-      </div>
-
-      <Reveal delay={0.15}>
-        <p className="mt-12 border-t border-border pt-6 text-sm text-muted">
-          Pas encore de compte ? Les accès sont créés par le studio.{" "}
-          <Link href="/contact" className="text-accent underline">
-            Contactez-nous
-          </Link>
-          .
-        </p>
-      </Reveal>
-    </div>
+    <main className="sas-grub">
+      <section>
+        <div className="logo-sas">
+          <LogoGrubOS />
+          Grub OS
+        </div>
+        <div className="motif-sas" aria-hidden="true">
+          <div />
+          <div />
+          <div />
+          <div />
+        </div>
+        <div className="texte-sas">
+          <strong>Le studio partagé</strong>
+          <p>
+            Retrouvez vos projets, vos vidéos et les derniers retours sur tous
+            vos appareils.
+          </p>
+        </div>
+        <Link href="/" className="retour-sas">
+          <ArrowLeft />
+          Retour au site Grub Studio
+        </Link>
+      </section>
+      <LoginForm />
+    </main>
   );
 }

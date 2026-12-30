@@ -70,6 +70,9 @@ export function MetaPixel() {
   );
   const [reopened, setReopened] = useState(false);
   const lastTracked = useRef<string | null>(null);
+  // La page de connexion à Grub OS ne porte ni mesure publicitaire ni bandeau :
+  // rien ne doit recouvrir le formulaire, et se connecter n'est pas une visite à mesurer.
+  const noAds = pathname === "/connexion";
 
   useEffect(() => {
     const onOpen = () => setReopened(true);
@@ -78,7 +81,7 @@ export function MetaPixel() {
   }, []);
 
   useEffect(() => {
-    if (!META_PIXEL_ID || consent !== "granted") return;
+    if (!META_PIXEL_ID || consent !== "granted" || noAds) return;
     loadPixel(META_PIXEL_ID);
     if (lastTracked.current !== pathname) {
       lastTracked.current = pathname;
@@ -91,9 +94,9 @@ export function MetaPixel() {
         window.fbq?.("trackCustom", "LandingView", { content_name: slug });
       }
     }
-  }, [consent, pathname]);
+  }, [consent, pathname, noAds]);
 
-  const bannerOpen = consent === null || reopened;
+  const bannerOpen = !noAds && (consent === null || reopened);
 
   if (!META_PIXEL_ID || !bannerOpen) return null;
 
