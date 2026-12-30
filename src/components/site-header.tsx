@@ -97,6 +97,17 @@ export function SiteHeader() {
             {cowork.label}
             <ExternalLinkIcon />
           </a>
+          <Link
+            href="/connexion"
+            className={cx(
+              "border px-3 py-1 transition-colors hover:border-accent hover:text-accent",
+              pathname === "/connexion"
+                ? "border-accent text-accent"
+                : "border-border text-foreground"
+            )}
+          >
+            {NAV_DICT[locale].login}
+          </Link>
           <LanguageSwitch locale={locale} frPath={frPath} />
         </nav>
 
@@ -144,6 +155,16 @@ export function SiteHeader() {
             {cowork.label}
             <ExternalLinkIcon />
           </a>
+          <Link
+            href="/connexion"
+            onClick={() => setOpen(false)}
+            className={cx(
+              "py-2 transition-colors",
+              pathname === "/connexion" ? "text-accent" : "text-foreground"
+            )}
+          >
+            {NAV_DICT[locale].login}
+          </Link>
         </nav>
       )}
     </header>

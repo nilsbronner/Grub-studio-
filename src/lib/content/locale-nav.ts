@@ -29,6 +29,8 @@ export function localizeHref(frPath: string, locale: SiteLocale): string {
 type NavDict = {
   links: { href: string; label: string }[];
   cowork: string;
+  /** Lien vers /connexion (page en français uniquement). */
+  login: string;
   menu: string;
   close: string;
 };
@@ -41,6 +43,7 @@ export const NAV_DICT: Record<SiteLocale, NavDict> = {
       { href: "/contact", label: "Contact" },
     ],
     cowork: "Grub Cowork",
+    login: "Connexion",
     menu: "Menu",
     close: "Fermer",
   },
@@ -52,6 +55,7 @@ export const NAV_DICT: Record<SiteLocale, NavDict> = {
       { href: "/contact", label: "Contact" },
     ],
     cowork: "Grub Cowork",
+    login: "Login",
     menu: "Menu",
     close: "Close",
   },
@@ -61,6 +65,7 @@ export const NAV_DICT: Record<SiteLocale, NavDict> = {
       { href: "/contact", label: "Kontakt" },
     ],
     cowork: "Grub Cowork",
+    login: "Login",
     menu: "Menü",
     close: "Schließen",
   },
