@@ -4,7 +4,7 @@
  * session à Grub OS : les droits de chaque compte sont appliqués par la base
  * de Grub OS, jamais ici.
  */
-export const GRUB_OS_URL = "https://grub-os.vercel.app";
+export const GRUB_OS_URL = "https://grub-os-web.vercel.app";
 
 /** Projet Supabase de Grub OS. La clé « publishable » est publique par conception. */
 export const GRUB_OS_AUTH_URL = "https://nvuregnrdspayomugvct.supabase.co/auth/v1";
